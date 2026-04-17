@@ -1,64 +1,67 @@
 # image-generation
 
-AI 图像生成技能，支持 MiniMax 和豆包/Doubao 模型。
+[![English](./README.md) | [中文版](./README_zh.md)]
 
-## 支持模型
+AI image generation skill supporting MiniMax and Doubao models.
 
-| 模型 | 提供商 | 分辨率 | 特点 |
-|------|--------|--------|------|
-| `image-01` | MiniMax | 1024x1024 | 快速、中文支持好 |
-| `doubao-seedream-5-0-260128` | 豆包 | 3K+ (4096x2304) | 高清、英语好 |
+## Supported Models
 
-## 安装
+| Model | Provider | Resolution | Features |
+|-------|----------|------------|----------|
+| `image-01` | MiniMax | 1024x1024 | Fast, better Chinese support |
+| `doubao-seedream-5-0-260128` | Doubao | 3K+ (4096x2304) | High-res, better English |
+
+## Installation
 
 ```bash
 cp SKILL.md ~/.claude/skills/image-generation/SKILL.md
 ```
 
-## 环境变量
+## Environment Variables
 
 ```bash
 export MINIMAX_API_KEY=your_key      # MiniMax
-export ARK_API_KEY=your_ark_key      # 豆包(可选)
+export ARK_API_KEY=your_ark_key      # Doubao (optional)
 ```
 
-## 使用
+## Usage
 
 ```
-"生成一张图片：夏日阳光海滩"
-"用豆包生成3K高清图"
-"生成图像，16:9比例"
+"Generate an image: summer beach with golden sunlight"
+"Create a 3K high-res image using Doubao"
+"Generate image with 16:9 aspect ratio"
 ```
 
-## 参数说明
+## Parameters
 
-| 参数 | 说明 |
-|------|------|
-| prompt | 图像描述 |
-| model | "minimax" 或 "doubao" |
+| Parameter | Description |
+|-----------|-------------|
+| prompt | Image description |
+| model | "minimax" or "doubao" |
 | aspect_ratio | "1:1", "16:9", "9:16", "4:3", "3:4" |
-| size | "1K", "2K", "3K" (豆包专用) |
+| size | "1K", "2K", "3K" (Doubao only) |
 | num_images | 1-9 |
 
-## 模型选择
+## Model Selection Guide
 
-| 场景 | 推荐 |
-|------|------|
-| 快速生成 | MiniMax |
-| 高清打印 | 豆包 3K |
-| 中文描述 | MiniMax |
-| 英文描述 | 两者皆可 |
-| 多图参考 | 豆包 (14张) |
+| Use Case | Recommended |
+|----------|-------------|
+| Fast generation | MiniMax |
+| High-res print | Doubao 3K |
+| Chinese prompts | MiniMax |
+| English prompts | Either |
+| Multiple references | Doubao (14 images) |
 
-## API
+## APIs
 
-- [MiniMax 图像生成](https://platform.minimaxi.com/docs/api-reference/image-generation)
-- [豆包图像生成](https://www.volcengine.com/docs/82379/1099475)
+- [MiniMax Image Generation](https://platform.minimaxi.com/docs/api-reference/image-generation)
+- [Doubao Image Generation](https://www.volcengine.com/docs/82379/1099475)
 
-## 文件
+## Files
 
 ```
 image-generation/
-├── README.md    # 本文件
-└── SKILL.md    # Claude Skill 定义
+├── README.md       # This file
+├── README_zh.md    # 中文版
+└── SKILL.md        # Claude Skill definition
 ```
