@@ -1,8 +1,8 @@
 # Minimax Claude Skills
 
-[![中文版](./docs/zh-cn/README.md) | [English](./docs/en/README.md)]
+[中文版](./docs/zh-cn/README.md) | [English](./docs/en/README.md)
 
-Claude Code skills for Minimax AI - music generation, lyrics创作, text-to-speech, and image generation.
+Claude Code skills for Minimax AI - music generation, lyrics creation, text-to-speech, image generation, and a daily GitHub Trending Top 10 poster pipeline.
 
 ## Skills
 
@@ -11,6 +11,7 @@ Claude Code skills for Minimax AI - music generation, lyrics创作, text-to-spee
 | [minimax-music](./minimax-music/) | AI music & lyrics generation, artist style mimicry | [README](./minimax-music/README.md) |
 | [minimax-tts](./minimax-tts/) | Text-to-speech with multiple voices | [README](./minimax-tts/README.md) |
 | [image-generation](./image-generation/) | MiniMax & Doubao image generation | [README](./image-generation/README.md) |
+| [trending-top10-poster](./trending-top10-poster/) | Daily GitHub Trending Top 10 Chinese poster with dynamically designed mascots | [README](./trending-top10-poster/README.md) |
 
 ## Installation
 
@@ -25,6 +26,9 @@ cp minimax-tts/SKILL.md ~/.claude/skills/minimax-tts/SKILL.md
 
 # Image skill
 cp image-generation/SKILL.md ~/.claude/skills/image-generation/SKILL.md
+
+# Trending poster skill (multi-file: copy the whole folder)
+cp -r trending-top10-poster ~/.claude/skills/
 ```
 
 ## Configuration
@@ -57,6 +61,12 @@ Get API Key: [Minimax Platform](https://platform.minimaxi.com/)
 ```
 "Generate a cover image for the song"
 "Create a 3K high-res image using Doubao"
+```
+
+### Generate a Trending poster
+```
+"Generate today's GitHub Trending Top 10 poster"
+"Turn this GitHub Trending ranking into a poster"
 ```
 
 ## API Docs

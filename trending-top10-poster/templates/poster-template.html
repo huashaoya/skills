@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GitHub Trending Top 10 · 2026-11-07</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1600px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background-color: #0a0e17;
+    background-image:
+      repeating-linear-gradient(to right, rgba(122,156,230,0.075) 0 1px, transparent 1px 54px),
+      repeating-linear-gradient(to bottom, rgba(122,156,230,0.075) 0 1px, transparent 1px 54px),
+      radial-gradient(1200px 700px at 50% -8%, rgba(47,124,246,0.16), transparent 60%),
+      radial-gradient(1000px 600px at 108% 112%, rgba(244,63,63,0.10), transparent 55%);
+    color: #e8ecf4;
+    position: relative;
+  }
+  .wrap { padding: 26px 60px 0; }
+
+  /* kicker */
+  .kicker {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 22px; letter-spacing: 5px; font-weight: 600; color: #58c4ff;
+  }
+  .kicker::before { content: ""; width: 46px; height: 4px; border-radius: 2px;
+    background: linear-gradient(90deg, #58c4ff, #9d8bff); }
+
+  h1 { margin-top: 8px; font-size: 40px; font-weight: 800; letter-spacing: 1px; line-height: 1.2; }
+  .stats {
+    margin-top: 6px; font-size: 26px; font-weight: 700; letter-spacing: 0.5px;
+    color: #dfe8f6; font-variant-numeric: tabular-nums; line-height: 1.2;
+  }
+  .stats .sep { color: #465571; margin: 0 12px; font-weight: 400; }
+  .stats .plus { color: #ffd166; }
+
+  /* hero strip */
+  .hero {
+    margin: 16px 0 0; border-radius: 14px; overflow: hidden;
+    background: #f4f5f7;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8px, #000 calc(100% - 48px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 8px, #000 calc(100% - 48px), transparent 100%);
+  }
+  .hero img { display: block; width: 100%; height: %%HERO_H%%px; object-fit: cover; object-position: center top; }
+
+  /* rank rows */
+  .rows { margin-top: 12px; display: flex; flex-direction: column; gap: %%ROW_GAP%%px; }
+  .row {
+    display: flex; align-items: center; gap: 18px;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--c) 7%, transparent) 0%, transparent 40%),
+      linear-gradient(180deg, rgba(23,33,56,0.92), rgba(16,24,43,0.92));
+    border: 1px solid rgba(140,175,255,0.10);
+    border-radius: 14px; padding: %%ROW_PAD%%px 24px;
+  }
+  .rank {
+    flex: none; width: 50px; height: 50px; border-radius: 12px;
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);
+    color: var(--c); font-size: 26px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .main { flex: 1; min-width: 0; }
+  .repo { font-size: 26px; font-weight: 700; letter-spacing: 0.3px; line-height: 1.15; white-space: nowrap; }
+  .chip {
+    display: inline-block; margin-left: 10px; padding: 2px 11px; border-radius: 999px;
+    font-size: 16px; font-weight: 600; letter-spacing: 1px; vertical-align: 3px;
+    color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 34%, transparent);
+  }
+  .desc { margin-top: 3px; font-size: 26px; color: #aebbcf; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nums { flex: none; width: 270px; text-align: right; font-variant-numeric: tabular-nums; }
+  .nums .line { line-height: 1.15; white-space: nowrap; }
+  .stars { font-size: 26px; font-weight: 700; color: #dfe8f6; }
+  .today { font-size: 26px; font-weight: 800; color: var(--c); margin-left: 14px; }
+  .today small { font-size: 15px; font-weight: 500; color: #7c8ca6; margin-left: 3px; }
+  .track { margin-top: 7px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #fff 0%), var(--c)); }
+
+  /* footer */
+  .footer {
+    position: absolute; left: 60px; right: 60px; bottom: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(140,175,255,0.12); padding-top: 16px;
+    font-size: 15px; color: #8b9bb6; letter-spacing: 0.6px; white-space: nowrap;
+  }
+  .footer .r { display: flex; gap: 10px; }
+  .footer .chip {
+    padding: 5px 13px; border-radius: 999px; font-size: 15px; letter-spacing: 1px; white-space: nowrap;
+    border: 1px solid rgba(140,175,255,0.18); color: #a3b2c9;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">GITHUB TRENDING / DAILY · TOP 10</div>
+    <h1>%%TITLE%%</h1>
+    <div class="stats">%%STATS%%</div>
+
+    <div class="hero">
+      <img src="%%SCENE_IMG%%" alt="前3名项目的吉祥物场景插画">
+    </div>
+
+    <div class="rows">
+%%ROWS%%
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>数据来源 %%FOOTER_SRC%% · 抓取 %%FOOTER_DATE%% · 增星为快照值%%FOOTER_GEN%%</div>
+    <div class="r">%%FOOTER_CHIPS%%</div>
+  </div>
+</body>
+</html>

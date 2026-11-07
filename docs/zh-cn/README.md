@@ -1,8 +1,8 @@
 # Minimax Claude Skills
 
-[English](./README.md) | **中文版**
+[English](../en/README.md) | **中文版**
 
-Claude Code 的 Minimax AI 技能集，支持音乐生成、歌词创作、语音合成和图像生成。
+Claude Code 的 Minimax AI 技能集，支持音乐生成、歌词创作、语音合成和图像生成，另含每日 GitHub 热榜 Top 10 海报流水线。
 
 ## 技能列表
 
@@ -11,6 +11,7 @@ Claude Code 的 Minimax AI 技能集，支持音乐生成、歌词创作、语�
 | [minimax-music](../minimax-music/) | AI 音乐生成、歌词创作、歌手风格模仿 | [README](../minimax-music/README.md) |
 | [minimax-tts](../minimax-tts/) | 语音合成、多种音色选择 | [README](../minimax-tts/README.md) |
 | [image-generation](../image-generation/) | MiniMax/豆包图像生成 | [README](../image-generation/README.md) |
+| [trending-top10-poster](../trending-top10-poster/) | 每日 GitHub 热榜 Top 10 中文海报，吉祥物按项目内容动态设计 | [README](../trending-top10-poster/README_zh.md) |
 
 ## 安装
 
@@ -25,6 +26,9 @@ cp minimax-tts/SKILL.md ~/.claude/skills/minimax-tts/SKILL.md
 
 # 图像技能
 cp image-generation/SKILL.md ~/.claude/skills/image-generation/SKILL.md
+
+# 热榜海报技能（多文件，复制整个目录）
+cp -r trending-top10-poster ~/.claude/skills/
 ```
 
 ## 配置
@@ -57,6 +61,12 @@ export ARK_API_KEY=your_ark_api_key        # 豆包图像(可选)
 ```
 "为歌曲生成一张封面图"
 "用豆包生成3K高清图"
+```
+
+### 生成热榜海报
+```
+"生成今天的 GitHub 热榜 Top 10 海报"
+"把这份 GitHub 热榜做成海报"
 ```
 
 ## API 文档
